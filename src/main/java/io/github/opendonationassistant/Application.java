@@ -53,7 +53,6 @@ public class Application {
           Map.of("event.LinkReelCommand", reelEvents)
         ),
         Exchange.Exchange("payments", Map.of("event.PaymentEvent", reelEvents)),
-
         Exchange.Exchange(
           "changes.widgets",
           Map.of("donaton", new Queue("config.donaton"))
