@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import io.github.opendonationassistant.donaton.repository.DonatonRepository;
 import io.github.opendonationassistant.events.widget.Widget;
 import io.github.opendonationassistant.events.widget.WidgetChangedEvent;
-import io.github.opendonationassistant.events.widget.WidgetConfig;
 import io.micronaut.test.extensions.junit5.annotation.MicronautTest;
 import jakarta.inject.Inject;
 import java.util.List;
@@ -22,7 +21,7 @@ public class DonatonConfigListenerTest {
 
   @Test
   public void testTogglingDonaton() {
-    var config = new WidgetConfig(List.of());
+    var config = new Widget.WidgetConfig(List.of());
     var widget = new Widget(
       "id",
       "donaton",
@@ -30,6 +29,7 @@ public class DonatonConfigListenerTest {
       "testreel",
       true,
       "testuser",
+      false,
       config
     );
     var event = new WidgetChangedEvent(

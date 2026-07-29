@@ -6,8 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.github.opendonationassistant.events.widget.Widget;
 import io.github.opendonationassistant.events.widget.WidgetChangedEvent;
-import io.github.opendonationassistant.events.widget.WidgetConfig;
-import io.github.opendonationassistant.events.widget.WidgetProperty;
 import io.github.opendonationassistant.reel.repository.Reel;
 import io.github.opendonationassistant.reel.repository.ReelRepository;
 import io.micronaut.test.extensions.junit5.annotation.MicronautTest;
@@ -26,19 +24,19 @@ public class ConfigListenerTest {
 
   @Test
   public void testTogglingReel() {
-    var optionsProperty = new WidgetProperty(
+    var optionsProperty = new Widget.WidgetProperty(
       "optionList",
       "",
       "",
       List.of("1", "2", "3")
     );
-    var requiredAmountProperty = new WidgetProperty(
+    var requiredAmountProperty = new Widget.WidgetProperty(
       "requiredAmount",
       "",
       "",
       100
     );
-    var config = new WidgetConfig(
+    var config = new Widget.WidgetConfig(
       List.of(optionsProperty, requiredAmountProperty)
     );
     var widget = new Widget(
@@ -48,6 +46,7 @@ public class ConfigListenerTest {
       "testreel",
       true,
       "testuser",
+      false,
       config
     );
     reels.create(widget);

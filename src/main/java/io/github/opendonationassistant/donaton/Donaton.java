@@ -8,10 +8,10 @@ import io.github.opendonationassistant.donaton.repository.DonatonDataRepository;
 import io.github.opendonationassistant.donaton.repository.DonatonLink;
 import io.github.opendonationassistant.donaton.repository.DonatonLinkRepository;
 import io.github.opendonationassistant.events.payments.PaymentEvent;
+import io.github.opendonationassistant.events.widget.Widget;
 import io.github.opendonationassistant.events.widget.WidgetCommandSender;
-import io.github.opendonationassistant.events.widget.WidgetConfig;
-import io.github.opendonationassistant.events.widget.WidgetProperty;
-import io.github.opendonationassistant.events.widget.WidgetUpdateCommand;
+import io.github.opendonationassistant.events.widget.WidgetCommandSender.WidgetUpdateCommand;
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Instant;
@@ -69,13 +69,13 @@ public class Donaton {
         newEndDate
       )
     );
-    var timerEnd = new WidgetProperty(
+    var timerEnd = new Widget.WidgetProperty(
       "timer-end",
       "timer-end",
       "",
       Map.of("timestamp", formatter.format(newEndDate))
     );
-    var patch = new WidgetConfig(List.of(timerEnd));
+    var patch = new Widget.WidgetConfig(List.of(timerEnd));
     WidgetUpdateCommand command = new WidgetUpdateCommand(data.id(), patch);
     commandSender.send(command);
   }
@@ -84,7 +84,7 @@ public class Donaton {
     handleChange(payment.amount(), payment.id());
   }
 
-  public void update(WidgetConfig config) {
+  public void update(Widget.WidgetConfig config) {
     config
       .properties()
       .stream()
