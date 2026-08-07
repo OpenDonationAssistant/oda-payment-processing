@@ -44,6 +44,12 @@ public class Reel {
   }
 
   public void run(@Nullable String source, @Nullable String originId) {
+    if (data.items().isEmpty()) {
+      return;
+    }
+    if (!data.enabled()) {
+      return;
+    }
     var index = random.nextInt(data.items().size());
     var selection = data.items().get(index);
     facade.sendEvent(
