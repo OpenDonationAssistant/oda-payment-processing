@@ -11,7 +11,7 @@ import io.micronaut.rabbitmq.bind.RabbitAcknowledgement;
 import jakarta.inject.Inject;
 import java.util.List;
 
-@RabbitListener
+@RabbitListener(executor = "event-listener")
 public class EventsListener {
 
   private final MessageProcessor processor;

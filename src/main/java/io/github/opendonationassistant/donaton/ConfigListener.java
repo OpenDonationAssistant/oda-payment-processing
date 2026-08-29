@@ -9,7 +9,7 @@ import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-@RabbitListener
+@RabbitListener(executor = "config-listener")
 public class ConfigListener {
 
   private static final String WIDGET_TYPE = "donaton";
